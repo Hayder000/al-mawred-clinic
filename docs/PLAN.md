@@ -277,7 +277,7 @@ Project6/
   - _Acceptance:_ Booking creates a `pending` appointment in `localStorage` and broadcasts live; reschedule/cancel enforce policy and immediately update slots; wizard preserves draft across Back/Forward and reloads.
   - _Verify:_ `pnpm test:unit && pnpm lint && pnpm typecheck && pnpm build`
 
-- [ ] **Milestone 5: Secretary Dashboard (`/staff`) & Cross-Tab Sync**
+- [x] **Milestone 5: Secretary Dashboard (`/staff`) & Cross-Tab Sync**
   - _Scope:_ Build `/[locale]/staff` (`noindex`): mock PIN gate (`2468` displayed), Today multi-doctor timeline with full status workflow, Incoming Requests inbox with live toast/badge + "Simulate incoming booking" + Approve/Decline/Propose time, Day/Week calendar with filter/walk-in/reschedule dialog, Patients directory with notes, Doctors schedule & time-off editor, WhatsApp reminder templates, Print Day Sheet (`@media print`), Command Palette (`Ctrl/Cmd + K`), and Reset Demo Data.
   - _Acceptance:_ Booking on patient tab triggers live badge/toast on staff tab; approving on staff tab updates `/manage` on patient tab; schedule/time-off changes immediately change patient slot availability.
   - _Verify:_ `pnpm lint && pnpm typecheck && pnpm build`

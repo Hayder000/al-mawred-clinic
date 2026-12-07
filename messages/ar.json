@@ -221,6 +221,125 @@
     "cancelSuccess": "تم إلغاء الموعد.",
     "declineReasonLabel": "سبب الاعتذار من الاستقبال"
   },
+  "staff": {
+    "pinGateTitle": "لوحة الاستقبال والسكرتارية",
+    "pinGateSubtitle": "دخول تجريبي لموظفي الاستقبال لإدارة المواعيد وطلبات الحجز الحية.",
+    "pinDemoNote": "رمز الدخول التجريبي المعروض للتجربة: 2468",
+    "pinLabel": "رمز الدخول (4 أرقام)",
+    "pinPlaceholder": "2468…",
+    "pinError": "الرمز غير صحيح. استخدم الرمز التجريبي 2468.",
+    "pinSubmit": "فتح لوحة الاستقبال",
+    "pinAutoFill": "تعبئة الرمز التجريبي (2468)",
+    "lockButton": "قفل اللوحة",
+    "dashboardTitle": "مكتب الاستقبال",
+    "liveSyncNote": "متزامن فورياً مع بوابة المرضى",
+    "simulateBooking": "محاكاة حجز وارد",
+    "newWalkIn": "حجز حضوري / هاتفي",
+    "printDaySheet": "طباعة كشف اليوم",
+    "commandPaletteButton": "أوامر سريعة (Ctrl+K)",
+    "shortcutsButton": "الاختصارات",
+    "resetDemoButton": "إعادة ضبط البيانات",
+    "resetConfirmTitle": "إعادة ضبط بيانات العرض؟",
+    "resetConfirmBody": "سيتم استعادة المواعيد والمرضى والجداول الافتراضية في جميع التبويبات المفتوحة.",
+    "resetConfirmAction": "نعم، إعادة الضبط",
+    "liveToastNewBooking": "وصل طلب حجز جديد: {name} ({code})",
+    "tabs": {
+      "today": "جدول اليوم",
+      "inbox": "الطلبات الواردة",
+      "calendar": "التقويم",
+      "patients": "المرضى",
+      "schedules": "الأطباء والدوام"
+    },
+    "today": {
+      "title": "الجدول الزمني لليوم",
+      "noAppointments": "لا توجد مواعيد مسجلة لهذا اليوم.",
+      "actionConfirm": "تأكيد",
+      "actionArrive": "تسجيل وصول",
+      "actionStartConsult": "بدء الكشف",
+      "actionComplete": "إنهاء",
+      "actionNoShow": "لم يحضر",
+      "actionCancel": "إلغاء",
+      "actionWhatsapp": "تذكير واتساب",
+      "actionReschedule": "إعادة جدولة",
+      "sourceOnline": "حجز إلكتروني",
+      "sourceWalkIn": "حضور مباشر",
+      "sourcePhone": "حجز هاتفي"
+    },
+    "inbox": {
+      "title": "طلبات الحجز قيد المراجعة",
+      "empty": "لا توجد طلبات معلّقة حالياً. استخدم «محاكاة حجز وارد» أو احجز من بوابة المريض.",
+      "approve": "موافقة وتأكيد",
+      "decline": "اعتذار",
+      "proposeTime": "اقتراح وقت آخر",
+      "declineDialogTitle": "سبب الاعتذار عن الموعد",
+      "declinePlaceholder": "مثال: اعتذار الطبيب أو تعارض في الجدول…",
+      "declineConfirm": "إرسال الاعتذار",
+      "proposeDialogTitle": "اقتراح موعد بديل للمريض",
+      "proposeConfirm": "حفظ المقترح",
+      "proposedAlready": "تم اقتراح: {date} • {time}"
+    },
+    "calendar": {
+      "dayView": "عرض يومي",
+      "weekView": "عرض أسبوعي",
+      "allDoctors": "جميع الأطباء",
+      "walkInTitle": "إضافة حجز حضوري أو هاتفي",
+      "sourceLabel": "مصدر الحجز",
+      "createBooking": "حفظ الموعد"
+    },
+    "patients": {
+      "searchPlaceholder": "ابحث بالاسم أو رقم الهاتف…",
+      "visitsCount": "{count} زيارة",
+      "notesLabel": "ملاحظات الاستقبال",
+      "saveNotes": "حفظ الملاحظات",
+      "notesSaved": "تم حفظ الملاحظات",
+      "historyTitle": "سجل المواعيد",
+      "selectPrompt": "اختر مراجعاً لعرض سجله وملاحظاته."
+    },
+    "schedules": {
+      "selectDoctor": "اختر الطبيب",
+      "slotDurationLabel": "مدة الموعد",
+      "workingDaysTitle": "أيام وساعات العمل الأسبوعية",
+      "saveSchedule": "حفظ الجدول",
+      "scheduleSaved": "تم تحديث جدول الطبيب",
+      "timeOffTitle": "الإجازات وأوقات التوقف",
+      "addTimeOff": "حظر يوم / وقت",
+      "timeOffDate": "التاريخ",
+      "timeOffFullDay": "إجازة يوم كامل",
+      "timeOffReason": "السبب",
+      "timeOffReasonPlaceholder": "مثال: مؤتمر طبي أو إجازة خاصة…",
+      "noTimeOff": "لا توجد إجازات مجدولة."
+    },
+    "whatsappModal": {
+      "title": "قوالب رسائل واتساب",
+      "templateConfirm": "تأكيد الموعد",
+      "templateReminder": "تذكير قبل ٢٤ ساعة",
+      "templatePropose": "اقتراح وقت بديل",
+      "messageLangLabel": "لغة الرسالة",
+      "copyMessage": "نسخ النص",
+      "openWhatsapp": "فتح في واتساب"
+    },
+    "commandPalette": {
+      "placeholder": "ابحث عن مراجع أو رمز حجز أو نفّذ إجراءً…",
+      "empty": "لا توجد نتائج مطابقة.",
+      "groupActions": "إجراءات سريعة",
+      "groupAppointments": "المواعيد"
+    },
+    "shortcuts": {
+      "title": "اختصارات لوحة المفاتيح",
+      "openPalette": "فتح لوحة الأوامر",
+      "switchTabs": "التبديل بين التبويبات",
+      "newWalkIn": "إضافة حجز حضوري / هاتفي",
+      "help": "عرض هذه القائمة"
+    },
+    "print": {
+      "sheetTitle": "كشف مواعيد اليوم — عيادات المورد التخصصية",
+      "timeCol": "الوقت",
+      "patientCol": "المراجع",
+      "phoneCol": "الهاتف",
+      "doctorCol": "الطبيب",
+      "statusCol": "الحالة"
+    }
+  },
   "footer": {
     "addressLabel": "العنوان",
     "address": "شارع الشريف عبد الحميد شرف، مبنى ٤٢، الشميساني، عمّان",

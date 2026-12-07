@@ -221,6 +221,125 @@
     "cancelSuccess": "Appointment cancelled.",
     "declineReasonLabel": "Reception note"
   },
+  "staff": {
+    "pinGateTitle": "Reception & Secretary Desk",
+    "pinGateSubtitle": "Demo front-desk portal to manage appointments and live patient booking requests.",
+    "pinDemoNote": "Demo PIN shown on screen: 2468",
+    "pinLabel": "4-digit PIN",
+    "pinPlaceholder": "2468…",
+    "pinError": "Incorrect PIN. Use demo PIN 2468.",
+    "pinSubmit": "Unlock desk",
+    "pinAutoFill": "Fill demo PIN (2468)",
+    "lockButton": "Lock desk",
+    "dashboardTitle": "Reception Desk",
+    "liveSyncNote": "Synced live with patient portal",
+    "simulateBooking": "Simulate incoming booking",
+    "newWalkIn": "New walk-in / phone",
+    "printDaySheet": "Print day sheet",
+    "commandPaletteButton": "Quick commands (Ctrl+K)",
+    "shortcutsButton": "Shortcuts",
+    "resetDemoButton": "Reset demo data",
+    "resetConfirmTitle": "Reset demo data?",
+    "resetConfirmBody": "Restores the initial fictional appointments, patients, and schedules across all open tabs.",
+    "resetConfirmAction": "Yes, reset data",
+    "liveToastNewBooking": "New booking request: {name} ({code})",
+    "tabs": {
+      "today": "Today",
+      "inbox": "Incoming",
+      "calendar": "Calendar",
+      "patients": "Patients",
+      "schedules": "Doctors & Hours"
+    },
+    "today": {
+      "title": "Today's Doctor Timelines",
+      "noAppointments": "No appointments scheduled for this day.",
+      "actionConfirm": "Confirm",
+      "actionArrive": "Mark arrived",
+      "actionStartConsult": "Start consult",
+      "actionComplete": "Complete",
+      "actionNoShow": "No-show",
+      "actionCancel": "Cancel",
+      "actionWhatsapp": "WhatsApp reminder",
+      "actionReschedule": "Reschedule",
+      "sourceOnline": "Online",
+      "sourceWalkIn": "Walk-in",
+      "sourcePhone": "Phone"
+    },
+    "inbox": {
+      "title": "Incoming Booking Requests",
+      "empty": "No pending requests right now. Click Simulate incoming booking or book from the patient portal.",
+      "approve": "Approve",
+      "decline": "Decline",
+      "proposeTime": "Propose another time",
+      "declineDialogTitle": "Decline booking request",
+      "declinePlaceholder": "e.g., Physician unavailable or schedule adjustment…",
+      "declineConfirm": "Decline request",
+      "proposeDialogTitle": "Propose an alternative slot",
+      "proposeConfirm": "Save proposal",
+      "proposedAlready": "Proposed: {date} • {time}"
+    },
+    "calendar": {
+      "dayView": "Day view",
+      "weekView": "Week view",
+      "allDoctors": "All doctors",
+      "walkInTitle": "Create walk-in or phone booking",
+      "sourceLabel": "Booking source",
+      "createBooking": "Create appointment"
+    },
+    "patients": {
+      "searchPlaceholder": "Search by patient name or +962 phone…",
+      "visitsCount": "{count} visits",
+      "notesLabel": "Front-desk notes",
+      "saveNotes": "Save notes",
+      "notesSaved": "Notes saved",
+      "historyTitle": "Visit history",
+      "selectPrompt": "Select a patient to view visit history and notes."
+    },
+    "schedules": {
+      "selectDoctor": "Select physician",
+      "slotDurationLabel": "Slot length",
+      "workingDaysTitle": "Weekly working hours",
+      "saveSchedule": "Save schedule",
+      "scheduleSaved": "Doctor schedule updated",
+      "timeOffTitle": "Blocked Time Off",
+      "addTimeOff": "Add time off",
+      "timeOffDate": "Date",
+      "timeOffFullDay": "Full day off",
+      "timeOffReason": "Reason",
+      "timeOffReasonPlaceholder": "e.g., Medical conference or personal leave…",
+      "noTimeOff": "No time-off blocks scheduled."
+    },
+    "whatsappModal": {
+      "title": "WhatsApp Message Templates",
+      "templateConfirm": "Booking confirmation",
+      "templateReminder": "24-hour reminder",
+      "templatePropose": "Propose alternative time",
+      "messageLangLabel": "Message language",
+      "copyMessage": "Copy message",
+      "openWhatsapp": "Open in WhatsApp"
+    },
+    "commandPalette": {
+      "placeholder": "Search patients, codes, or run an action…",
+      "empty": "No matching commands or appointments.",
+      "groupActions": "Quick Actions",
+      "groupAppointments": "Appointments"
+    },
+    "shortcuts": {
+      "title": "Keyboard Shortcuts",
+      "openPalette": "Open command palette",
+      "switchTabs": "Switch workspace tabs",
+      "newWalkIn": "New walk-in / phone booking",
+      "help": "Show shortcuts"
+    },
+    "print": {
+      "sheetTitle": "Daily Clinic Schedule — Al-Mawred Specialty Clinics",
+      "timeCol": "Time",
+      "patientCol": "Patient",
+      "phoneCol": "Phone",
+      "doctorCol": "Physician",
+      "statusCol": "Status"
+    }
+  },
   "footer": {
     "addressLabel": "Location",
     "address": "Al-Sharif Abdul Hamid Sharaf St., Building 42, Shmeisani, Amman",
