@@ -9,6 +9,7 @@ import { DemoBanner } from '@/components/layout/DemoBanner';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { MotionProvider } from '@/components/providers/MotionProvider';
+import { StoreHydrator } from '@/components/shared/StoreHydrator';
 import '../globals.css';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -100,6 +101,7 @@ export default async function LocaleLayout({
         </a>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <MotionProvider>
+            <StoreHydrator />
             <DemoBanner />
             <Header />
             <main id="main-content" className="flex-1">

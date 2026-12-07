@@ -267,7 +267,7 @@ Project6/
   - _Acceptance:_ Pure scheduling functions handle Sun–Thu, short Sat, closed Fri, time off, slot duration changes, "first available doctor", double-booking conflict guard, and 2-hour reschedule cutoff; all unit tests pass.
   - _Verify:_ `pnpm test:unit && pnpm lint && pnpm typecheck && pnpm build`
 
-- [ ] **Milestone 3: Patient Portal — Home, Doctors & Profiles**
+- [x] **Milestone 3: Patient Portal — Home, Doctors & Profiles**
   - _Scope:_ Build Home (`/[locale]`), Doctors Directory (`/[locale]/doctors`), Doctor Profiles (`/[locale]/doctors/[slug]`), bespoke monogram/emblem `DoctorAvatar` SVGs, bespoke static `ShmeisaniMap` SVG, FAQ, insurance note, and WhatsApp contact CTA.
   - _Acceptance:_ All public pages render cleanly in AR/RTL and EN/LTR, meet contrast & 44px tap targets, with zero external map/image requests.
   - _Verify:_ `pnpm lint && pnpm typecheck && pnpm build`
