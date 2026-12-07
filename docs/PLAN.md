@@ -262,7 +262,7 @@ Project6/
   - _Acceptance:_ `/ar` and `/en` render with proper `lang`/`dir`, fonts, design tokens, and static `out/` export succeeds.
   - _Verify:_ `pnpm lint && pnpm typecheck && pnpm build`
 
-- [ ] **Milestone 2: Pure Domain Engine, Seed Data, Repository & Vitest Suite**
+- [x] **Milestone 2: Pure Domain Engine, Seed Data, Repository & Vitest Suite**
   - _Scope:_ Implement `types.ts`, `amman-time.ts`, `phone.ts`, `scheduling.ts`, `ics.ts`, `whatsapp.ts`, `seed.ts`, `repository.ts`, `local-repository.ts`, and Zustand store with `BroadcastChannel` + `storage` cross-tab sync and Reset Demo Data.
   - _Acceptance:_ Pure scheduling functions handle Sun–Thu, short Sat, closed Fri, time off, slot duration changes, "first available doctor", double-booking conflict guard, and 2-hour reschedule cutoff; all unit tests pass.
   - _Verify:_ `pnpm test:unit && pnpm lint && pnpm typecheck && pnpm build`
