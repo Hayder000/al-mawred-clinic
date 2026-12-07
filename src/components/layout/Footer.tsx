@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Phone, MessageCircle, MapPin, Clock } from 'lucide-react';
 import { Link } from '@/i18n/routing';
+import { ClinicLogo } from '@/components/shared/ClinicLogo';
 
 export function Footer() {
   const tFooter = useTranslations('footer');
@@ -14,7 +15,10 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 md:grid-cols-3">
           <div className="space-y-3">
-            <h2 className="text-ink text-base font-semibold">{tMeta('clinicName')}</h2>
+            <div className="flex items-center gap-2.5">
+              <ClinicLogo className="size-9" />
+              <h2 className="text-ink text-base font-semibold">{tMeta('clinicName')}</h2>
+            </div>
             <p className="text-ink-muted text-sm">{tMeta('clinicTagline')}</p>
             <div className="text-ink-muted flex items-start gap-2 pt-1 text-sm">
               <MapPin className="text-pine mt-1 size-4 shrink-0" aria-hidden="true" />
@@ -41,7 +45,7 @@ export function Footer() {
                 href="https://wa.me/962790000100"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-pine inline-flex min-h-11 items-center gap-2 rounded-[10px] px-2 underline-offset-4 hover:underline"
+                className="text-pine inline-flex min-h-[45px] items-center gap-2 rounded-[10px] px-2 underline-offset-4 hover:underline"
               >
                 <MessageCircle className="size-4 shrink-0" aria-hidden="true" />
                 <span>{tFooter('whatsappLabel')}</span>
@@ -51,7 +55,7 @@ export function Footer() {
               </a>
               <a
                 href="tel:+96265000000"
-                className="text-ink-muted hover:text-ink inline-flex min-h-11 items-center gap-2 rounded-[10px] px-2"
+                className="text-ink-muted hover:text-ink inline-flex min-h-[45px] items-center gap-2 rounded-[10px] px-2"
               >
                 <Phone className="text-pine size-4 shrink-0" aria-hidden="true" />
                 <span>{tFooter('phoneLabel')}:</span>
@@ -71,19 +75,19 @@ export function Footer() {
           <nav aria-label={tNav('menu')} className="flex flex-wrap items-center gap-1">
             <Link
               href="/book"
-              className="text-ink-muted hover:text-ink inline-flex min-h-11 items-center rounded-[10px] px-3"
+              className="text-ink-muted hover:text-ink inline-flex min-h-[45px] items-center rounded-[10px] px-3"
             >
               {tNav('book')}
             </Link>
             <Link
               href="/manage"
-              className="text-ink-muted hover:text-ink inline-flex min-h-11 items-center rounded-[10px] px-3"
+              className="text-ink-muted hover:text-ink inline-flex min-h-[45px] items-center rounded-[10px] px-3"
             >
               {tNav('manage')}
             </Link>
             <Link
               href="/staff"
-              className="text-ink-muted hover:text-ink inline-flex min-h-11 items-center rounded-[10px] px-3"
+              className="text-ink-muted hover:text-ink inline-flex min-h-[45px] items-center rounded-[10px] px-3"
             >
               {tNav('staff')}
             </Link>

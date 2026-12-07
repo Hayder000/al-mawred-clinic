@@ -17,7 +17,7 @@ export const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      'bg-ink/40 fixed inset-0 z-50 backdrop-blur-[2px] [-webkit-backdrop-filter:blur(2px)]',
+      'bg-ink/40 animate-overlay-in fixed inset-0 z-50 backdrop-blur-[2px] [-webkit-backdrop-filter:blur(2px)]',
       className,
     )}
     {...props}
@@ -39,8 +39,8 @@ export const DialogContent = React.forwardRef<
       className={cn(
         'bg-surface text-ink fixed z-50 w-full overscroll-contain shadow-xl focus:outline-none',
         variant === 'bottom-sheet'
-          ? 'border-hairline safe-bottom inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-[18px] border-t p-5'
-          : 'border-hairline start-1/2 top-1/2 max-h-[88dvh] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[14px] border p-6 rtl:translate-x-1/2',
+          ? 'border-hairline safe-bottom animate-sheet-in inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-[18px] border-t p-5'
+          : 'border-hairline animate-dialog-in start-1/2 top-1/2 max-h-[88dvh] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[14px] border p-6 rtl:translate-x-1/2',
         className,
       )}
       {...props}

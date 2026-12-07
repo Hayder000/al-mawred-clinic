@@ -112,9 +112,10 @@ export function SchedulesPanel() {
                   </label>
 
                   {row.enabled ? (
-                    <div className="flex items-center gap-2" dir="ltr">
+                    <div className="flex flex-wrap items-center gap-2" dir="ltr">
                       <Input
                         type="time"
+                        aria-label={`${tDoctors(`weekdays.${dow}`)} start`}
                         value={row.start}
                         onChange={(e) =>
                           setHoursDraft((prev) => ({
@@ -122,11 +123,12 @@ export function SchedulesPanel() {
                             [dow]: { ...prev[dow], start: e.target.value },
                           }))
                         }
-                        className="w-32"
+                        className="w-[172px] shrink-0 px-2.5 tabular-nums"
                       />
                       <span className="text-ink-muted">–</span>
                       <Input
                         type="time"
+                        aria-label={`${tDoctors(`weekdays.${dow}`)} end`}
                         value={row.end}
                         onChange={(e) =>
                           setHoursDraft((prev) => ({
@@ -134,7 +136,7 @@ export function SchedulesPanel() {
                             [dow]: { ...prev[dow], end: e.target.value },
                           }))
                         }
-                        className="w-32"
+                        className="w-[172px] shrink-0 px-2.5 tabular-nums"
                       />
                     </div>
                   ) : (

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { motion } from 'motion/react';
 import { SPECIALTIES } from '@/data/seed';
 import { useClinicStore } from '@/data/store';
 import {
@@ -64,7 +65,7 @@ export function DoctorsDirectoryClient() {
           type="button"
           onClick={() => setSelectedSpecialty('all')}
           className={cn(
-            'min-h-11 cursor-pointer rounded-[10px] border px-4 text-sm font-medium transition-colors',
+            'min-h-[45px] cursor-pointer rounded-[10px] border px-4 text-sm font-medium transition-colors',
             selectedSpecialty === 'all'
               ? 'border-pine bg-pine text-white'
               : 'border-hairline bg-surface text-ink hover:bg-subtle',
@@ -78,7 +79,7 @@ export function DoctorsDirectoryClient() {
             type="button"
             onClick={() => setSelectedSpecialty(spec.id)}
             className={cn(
-              'min-h-11 cursor-pointer rounded-[10px] border px-4 text-sm font-medium transition-colors',
+              'min-h-[45px] cursor-pointer rounded-[10px] border px-4 text-sm font-medium transition-colors',
               selectedSpecialty === spec.id
                 ? 'border-pine bg-pine text-white'
                 : 'border-hairline bg-surface text-ink hover:bg-subtle',
@@ -90,10 +91,13 @@ export function DoctorsDirectoryClient() {
       </div>
 
       <div className="mt-8 grid gap-5 md:grid-cols-2">
-        {filteredDoctors.map(({ doctor, specialty, nextSlot }) => (
-          <article
-            key={doctor.id}
-            className="border-hairline bg-surface flex flex-col justify-between rounded-[14px] border p-6"
+        {filteredDoctors.map(({ doctor, specialty, nextSlot }, idx) => (
+          <motion.article
+            key={`${selectedSpecialty}-${doctor.id}`}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+            className="border-hairline bg-surface hover:border-pine/35 flex flex-col justify-between rounded-[14px] border p-6 transition-[border-color,box-shadow] duration-200 hover:shadow-[0_6px_20px_-8px_rgba(20,35,30,0.1)]"
           >
             <div className="space-y-4">
               <div className="flex items-start gap-4">
@@ -157,7 +161,7 @@ export function DoctorsDirectoryClient() {
                 <Link href={`/book?doctor=${doctor.id}`}>{tHome('bookWithDoctor')}</Link>
               </Button>
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
     </div>

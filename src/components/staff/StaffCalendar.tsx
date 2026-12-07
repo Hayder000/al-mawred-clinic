@@ -127,8 +127,8 @@ export function StaffCalendar({
 
       <div
         className={cn(
-          'grid gap-3',
-          viewMode === 'week' ? 'md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7' : 'grid-cols-1',
+          'grid gap-4',
+          viewMode === 'week' ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1',
         )}
       >
         {visibleDates.map((dateStr) => {
@@ -141,7 +141,7 @@ export function StaffCalendar({
             <div
               key={dateStr}
               className={cn(
-                'rounded-[14px] border p-3.5',
+                'min-w-0 overflow-hidden rounded-[14px] border p-4',
                 isFriday
                   ? 'border-hairline bg-subtle/70'
                   : dateStr === nowAmman.date
@@ -149,29 +149,31 @@ export function StaffCalendar({
                     : 'border-hairline bg-surface',
               )}
             >
-              <p className="border-hairline text-ink mb-3 border-b pb-2 text-xs font-semibold">
+              <p className="border-hairline text-ink mb-3 border-b pb-2 text-sm font-semibold">
                 {formatAmmanDate(dateStr, locale, 'short')}
               </p>
 
               {dayItems.length === 0 ? (
                 <p className="text-ink-muted py-2 text-xs">—</p>
               ) : (
-                <ul className="space-y-2">
+                <ul className="space-y-2.5">
                   {dayItems.map((apt) => {
                     const doc = snapshot.doctors.find((d) => d.id === apt.doctorId);
                     return (
                       <li
                         key={apt.id}
-                        className="border-hairline bg-canvas rounded-[10px] border p-2.5 text-xs"
+                        className="border-hairline bg-canvas min-w-0 overflow-hidden rounded-[10px] border p-3 text-xs"
                       >
-                        <div className="flex items-center justify-between gap-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-pine font-semibold tabular-nums">
                             {formatTimeDisplay(apt.startTime, locale)}
                           </span>
                           <StatusBadge status={apt.status} />
                         </div>
-                        <p className="text-ink mt-1 font-semibold">{apt.patientName}</p>
-                        <p className="text-ink-muted text-[11px]">
+                        <p className="text-ink mt-1.5 truncate text-sm font-semibold">
+                          {apt.patientName}
+                        </p>
+                        <p className="text-ink-muted truncate text-xs">
                           {doc ? (locale === 'ar' ? doc.nameAr : doc.nameEn) : ''}
                         </p>
                         {apt.status !== 'cancelled' && apt.status !== 'completed' && (
@@ -179,10 +181,10 @@ export function StaffCalendar({
                             type="button"
                             variant="outline"
                             size="sm"
-                            className="mt-2 w-full"
+                            className="mt-2.5 w-full min-w-0"
                             onClick={() => onOpenReschedule(apt)}
                           >
-                            <CalendarClock className="size-3.5" aria-hidden="true" />
+                            <CalendarClock className="size-3.5 shrink-0" aria-hidden="true" />
                             <span>{tToday('actionReschedule')}</span>
                           </Button>
                         )}

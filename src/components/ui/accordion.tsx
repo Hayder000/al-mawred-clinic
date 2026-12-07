@@ -48,7 +48,7 @@ export const AccordionContent = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
-    className="text-ink-muted overflow-hidden text-sm"
+    className="text-ink-muted data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm"
     {...props}
   >
     <div className={cn('pt-0 pb-4 leading-relaxed', className)}>{children}</div>

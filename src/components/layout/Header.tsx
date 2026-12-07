@@ -6,6 +6,7 @@ import { Menu, X, CalendarPlus } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/routing';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { Button } from '@/components/ui/button';
+import { ClinicLogo } from '@/components/shared/ClinicLogo';
 import { cn } from '@/lib/utils';
 
 export function Header() {
@@ -28,23 +29,9 @@ export function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         <Link
           href="/"
-          className="text-ink hover:text-pine inline-flex min-h-11 min-w-0 items-center gap-2.5 rounded-[10px] px-1 transition-colors"
+          className="text-ink hover:text-pine inline-flex min-h-[45px] min-w-0 items-center gap-2.5 rounded-[10px] px-1 transition-colors"
         >
-          <span
-            aria-hidden="true"
-            className="border-pine/20 bg-pine-soft text-pine flex size-9 shrink-0 items-center justify-center rounded-[10px] border"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className="size-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            >
-              <path d="M12 4v16M4 12h16" strokeLinecap="round" />
-              <circle cx="12" cy="12" r="9" className="opacity-30" />
-            </svg>
-          </span>
+          <ClinicLogo />
           <span className="flex flex-col leading-tight">
             <span className="text-sm font-semibold tracking-tight sm:text-base">
               {tMeta('clinicName')}
@@ -60,7 +47,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'inline-flex min-h-11 items-center rounded-[10px] px-3.5 text-sm font-medium transition-colors',
+                  'inline-flex min-h-[45px] items-center rounded-[10px] px-3.5 text-sm font-medium transition-colors',
                   active
                     ? 'bg-pine-soft text-pine'
                     : 'text-ink-muted hover:bg-subtle hover:text-ink',

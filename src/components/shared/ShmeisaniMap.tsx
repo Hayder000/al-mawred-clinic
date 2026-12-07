@@ -36,23 +36,33 @@ export function ShmeisaniMap() {
 
         {/* Patient Parking lot */}
         <rect
-          x="268"
+          x="248"
           y="204"
-          width="110"
+          width="152"
           height="44"
           rx="6"
           fill="#E7F1EC"
           stroke="#1B5E4A"
           strokeWidth="1.2"
         />
-        <text x="323" y="230" textAnchor="middle" fill="#144838" fontSize="12" fontWeight="600">
+        <text x="324" y="230" textAnchor="middle" fill="#144838" fontSize="11.5" fontWeight="600">
           P • {t('mapLandmarkParking')}
         </text>
 
         {/* Clinic Building 42 Marker */}
         <g transform="translate(310, 108)">
-          <rect x="-78" y="-36" width="156" height="44" rx="10" fill="#1B5E4A" />
-          <text x="0" y="-10" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="600">
+          <line x1="0" y1="6" x2="0" y2="24" stroke="#1B5E4A" strokeWidth="2.5" />
+          <rect
+            x="-118"
+            y="-38"
+            width="236"
+            height="44"
+            rx="10"
+            fill="#1B5E4A"
+            stroke="#FFFFFF"
+            strokeWidth="2"
+          />
+          <text x="0" y="-12" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontWeight="600">
             {t('mapLandmarkClinic')}
           </text>
           <circle cx="0" cy="24" r="9" fill="#1B5E4A" />

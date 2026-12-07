@@ -62,7 +62,8 @@ A bilingual (Arabic default, English) outpatient clinic booking portal and synch
 
 ## Visual Assets & Credits
 
-- All physician monogram avatars (`src/components/shared/DoctorAvatar.tsx`) and the Shmeisani neighborhood map (`src/components/shared/ShmeisaniMap.tsx`) are original inline SVGs created in this repository—no external or stock photography is used.
+- Custom editorial clinic interiors (`public/images/clinic-hero.webp`, `public/images/clinic-care.webp`) and fictional physician studio portraits (`public/images/doctors/*.webp`) generated specifically for this demonstration—zero stock photography or real individuals.
+- Custom Al-Mawred architectural emblem ([ClinicLogo.tsx](src/components/shared/ClinicLogo.tsx)) and illustrated Shmeisani neighborhood map ([ShmeisaniMap.tsx](src/components/shared/ShmeisaniMap.tsx)) built as lightweight inline SVGs.
 
 ---
 

@@ -126,51 +126,67 @@ export function HomeClientSections() {
             </p>
           </div>
 
-          <aside
-            aria-label={t('liveAvailabilityTitle')}
-            className="border-hairline bg-surface min-w-0 rounded-[14px] border p-5 shadow-[0_6px_20px_-6px_rgba(20,35,30,0.08)] sm:p-6 lg:col-span-5"
-          >
-            <div className="border-hairline mb-4 border-b pb-4">
-              <h2 className="text-ink text-base font-semibold">{t('liveAvailabilityTitle')}</h2>
-              <p className="text-ink-muted mt-1 text-xs">{t('liveAvailabilitySubtitle')}</p>
+          <div className="min-w-0 space-y-5 lg:col-span-5">
+            <div className="border-hairline bg-surface overflow-hidden rounded-[14px] border shadow-[0_6px_20px_-6px_rgba(20,35,30,0.08)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/clinic-hero.webp"
+                alt={t('heroImageAlt')}
+                width={1200}
+                height={800}
+                fetchPriority="high"
+                className="aspect-[16/10] w-full object-cover"
+              />
             </div>
-            <ul className="space-y-2.5">
-              {specialtyAvailability.map(({ specialty, nextSlot }) => (
-                <li key={specialty.id}>
-                  <Link
-                    href={`/book?specialty=${specialty.id}`}
-                    className="border-hairline bg-canvas hover:border-pine/40 hover:bg-pine-soft/40 flex min-h-14 flex-col justify-between gap-2 rounded-[10px] border px-3.5 py-2.5 transition-colors sm:flex-row sm:items-center sm:gap-3"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span className="bg-pine-soft text-pine flex size-9 shrink-0 items-center justify-center rounded-[8px]">
-                        <SpecialtyIcon iconKey={specialty.iconKey} className="size-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-ink text-sm font-semibold">
-                          {locale === 'ar' ? specialty.nameAr : specialty.nameEn}
-                        </p>
-                        <p className="text-ink-muted text-xs tabular-nums">
-                          {formatJod(specialty.defaultFeeJod, locale)} •{' '}
-                          {specialty.defaultDurationMin} {t('minutesShort')}
-                        </p>
+
+            <aside
+              aria-label={t('liveAvailabilityTitle')}
+              className="border-hairline bg-surface rounded-[14px] border p-5 shadow-[0_6px_20px_-6px_rgba(20,35,30,0.08)] sm:p-6"
+            >
+              <div className="border-hairline mb-4 border-b pb-4">
+                <h2 className="text-ink text-base font-semibold">{t('liveAvailabilityTitle')}</h2>
+                <p className="text-ink-muted mt-1 text-xs">{t('liveAvailabilitySubtitle')}</p>
+              </div>
+              <ul className="space-y-2.5">
+                {specialtyAvailability.map(({ specialty, nextSlot }) => (
+                  <li key={specialty.id}>
+                    <Link
+                      href={`/book?specialty=${specialty.id}`}
+                      className="border-hairline bg-canvas hover:border-pine/40 hover:bg-pine-soft/40 flex min-h-14 flex-col justify-between gap-2 rounded-[10px] border px-3.5 py-2.5 transition-colors sm:flex-row sm:items-center sm:gap-3"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="bg-pine-soft text-pine flex size-9 shrink-0 items-center justify-center rounded-[8px]">
+                          <SpecialtyIcon iconKey={specialty.iconKey} className="size-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-ink text-sm font-semibold">
+                            {locale === 'ar' ? specialty.nameAr : specialty.nameEn}
+                          </p>
+                          <p className="text-ink-muted text-xs tabular-nums">
+                            {formatJod(specialty.defaultFeeJod, locale)} •{' '}
+                            {specialty.defaultDurationMin} {t('minutesShort')}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                    <div className="shrink-0 ps-12 sm:ps-0 sm:text-end">
-                      <p className="text-ink-muted text-[11px] font-medium">{t('nextSlotLabel')}</p>
-                      {nextSlot ? (
-                        <p className="text-pine text-xs font-semibold tabular-nums">
-                          {formatAmmanDate(nextSlot.date, locale, 'short')} •{' '}
-                          {formatTimeDisplay(nextSlot.startTime, locale)}
+                      <div className="shrink-0 ps-12 sm:ps-0 sm:text-end">
+                        <p className="text-ink-muted text-[11px] font-medium">
+                          {t('nextSlotLabel')}
                         </p>
-                      ) : (
-                        <p className="text-ink-muted text-xs">{t('noNearSlots')}</p>
-                      )}
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </aside>
+                        {nextSlot ? (
+                          <p className="text-pine text-xs font-semibold tabular-nums">
+                            {formatAmmanDate(nextSlot.date, locale, 'short')} •{' '}
+                            {formatTimeDisplay(nextSlot.startTime, locale)}
+                          </p>
+                        ) : (
+                          <p className="text-ink-muted text-xs">{t('noNearSlots')}</p>
+                        )}
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
         </div>
       </section>
 
@@ -185,7 +201,7 @@ export function HomeClientSections() {
           {SPECIALTIES.map((spec) => (
             <div
               key={spec.id}
-              className="border-hairline bg-surface flex flex-col justify-between rounded-[14px] border p-6"
+              className="border-hairline bg-surface hover:border-pine/35 flex flex-col justify-between rounded-[14px] border p-6 transition-[border-color,box-shadow,transform] duration-200 hover:shadow-[0_6px_20px_-8px_rgba(20,35,30,0.1)]"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-3">
@@ -206,7 +222,7 @@ export function HomeClientSections() {
               <div className="border-hairline mt-5 border-t pt-4">
                 <Link
                   href={`/book?specialty=${spec.id}`}
-                  className="text-pine inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold hover:underline"
+                  className="text-pine inline-flex min-h-[45px] items-center gap-1.5 text-sm font-semibold hover:underline"
                 >
                   <span>{t('bookSpecialty')}</span>
                   <DirectionalChevron className="size-4" aria-hidden="true" />
@@ -233,7 +249,7 @@ export function HomeClientSections() {
           {doctorAvailability.map(({ doctor, specialty, nextSlot }) => (
             <article
               key={doctor.id}
-              className="border-hairline bg-surface flex flex-col justify-between rounded-[14px] border p-5"
+              className="border-hairline bg-surface hover:border-pine/35 flex flex-col justify-between rounded-[14px] border p-5 transition-[border-color,box-shadow,transform] duration-200 hover:shadow-[0_6px_20px_-8px_rgba(20,35,30,0.1)]"
             >
               <div className="space-y-4">
                 <div className="flex items-start gap-3.5">
@@ -294,21 +310,41 @@ export function HomeClientSections() {
           <p className="text-ink-muted text-sm sm:text-base">{t('stepsSubtitle')}</p>
         </div>
 
-        <ol className="grid gap-4 md:grid-cols-3">
-          {[
-            { num: '1', title: t('step1Title'), desc: t('step1Desc') },
-            { num: '2', title: t('step2Title'), desc: t('step2Desc') },
-            { num: '3', title: t('step3Title'), desc: t('step3Desc') },
-          ].map((step) => (
-            <li key={step.num} className="border-hairline bg-surface rounded-[14px] border p-6">
-              <span className="bg-pine-soft text-pine mb-4 inline-flex size-9 items-center justify-center rounded-full text-sm font-bold tabular-nums">
-                {step.num}
-              </span>
-              <h3 className="text-ink text-base font-semibold">{step.title}</h3>
-              <p className="text-ink-muted mt-2 text-sm leading-relaxed">{step.desc}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="grid items-stretch gap-6 lg:grid-cols-12">
+          <div className="border-hairline bg-surface overflow-hidden rounded-[14px] border lg:col-span-5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/clinic-care.webp"
+              alt={t('careImageAlt')}
+              width={1200}
+              height={800}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[16/10] h-full w-full object-cover"
+            />
+          </div>
+
+          <ol className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
+            {[
+              { num: '1', title: t('step1Title'), desc: t('step1Desc') },
+              { num: '2', title: t('step2Title'), desc: t('step2Desc') },
+              { num: '3', title: t('step3Title'), desc: t('step3Desc') },
+            ].map((step) => (
+              <li
+                key={step.num}
+                className="border-hairline bg-surface flex flex-col justify-between rounded-[14px] border p-5"
+              >
+                <div>
+                  <span className="bg-pine-soft text-pine mb-4 inline-flex size-9 items-center justify-center rounded-full text-sm font-bold tabular-nums">
+                    {step.num}
+                  </span>
+                  <h3 className="text-ink text-base font-semibold">{step.title}</h3>
+                  <p className="text-ink-muted mt-2 text-sm leading-relaxed">{step.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       {/* Location, Map & Insurance */}

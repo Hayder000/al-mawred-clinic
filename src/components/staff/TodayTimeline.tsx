@@ -119,7 +119,7 @@ export function TodayTimeline({
           <section key={doctor.id} className="border-hairline bg-surface rounded-[14px] border p-5">
             <div className="border-hairline mb-4 flex items-center justify-between gap-3 border-b pb-3">
               <div className="flex items-center gap-3">
-                <DoctorAvatar doctor={doctor} locale={locale} size="sm" />
+                <DoctorAvatar doctor={doctor} locale={locale} size="sm" variant="monogram" />
                 <div>
                   <h3 className="text-ink text-sm font-semibold">
                     {locale === 'ar' ? doctor.nameAr : doctor.nameEn}

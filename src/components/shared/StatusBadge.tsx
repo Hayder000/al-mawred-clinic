@@ -20,7 +20,7 @@ export function StatusBadge({ status }: { status: AppointmentStatus }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-[6px] border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap',
+        'inline-flex max-w-full items-center justify-center rounded-[6px] border px-2.5 py-0.5 text-center text-xs leading-snug font-medium',
         STATUS_STYLE[status],
       )}
     >

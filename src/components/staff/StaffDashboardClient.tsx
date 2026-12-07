@@ -358,35 +358,45 @@ export function StaffDashboardClient() {
         </div>
 
         {/* Active Workspace Panel */}
-        {activeTab === 'today' && (
-          <TodayTimeline
-            onOpenWhatsApp={(apt) => setWhatsAppTarget(apt)}
-            onOpenReschedule={(apt) => {
-              setRescheduleTarget(apt);
-              setRescheduleDate(apt.date);
-              setRescheduleSlot(null);
-            }}
-          />
-        )}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {activeTab === 'today' && (
+              <TodayTimeline
+                onOpenWhatsApp={(apt) => setWhatsAppTarget(apt)}
+                onOpenReschedule={(apt) => {
+                  setRescheduleTarget(apt);
+                  setRescheduleDate(apt.date);
+                  setRescheduleSlot(null);
+                }}
+              />
+            )}
 
-        {activeTab === 'inbox' && (
-          <RequestsInbox onOpenWhatsApp={(apt) => setWhatsAppTarget(apt)} />
-        )}
+            {activeTab === 'inbox' && (
+              <RequestsInbox onOpenWhatsApp={(apt) => setWhatsAppTarget(apt)} />
+            )}
 
-        {activeTab === 'calendar' && (
-          <StaffCalendar
-            onOpenWalkIn={() => setWalkInOpen(true)}
-            onOpenReschedule={(apt) => {
-              setRescheduleTarget(apt);
-              setRescheduleDate(apt.date);
-              setRescheduleSlot(null);
-            }}
-          />
-        )}
+            {activeTab === 'calendar' && (
+              <StaffCalendar
+                onOpenWalkIn={() => setWalkInOpen(true)}
+                onOpenReschedule={(apt) => {
+                  setRescheduleTarget(apt);
+                  setRescheduleDate(apt.date);
+                  setRescheduleSlot(null);
+                }}
+              />
+            )}
 
-        {activeTab === 'patients' && <PatientsPanel />}
+            {activeTab === 'patients' && <PatientsPanel />}
 
-        {activeTab === 'schedules' && <SchedulesPanel />}
+            {activeTab === 'schedules' && <SchedulesPanel />}
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* Print-friendly day sheet */}

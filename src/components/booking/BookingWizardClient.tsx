@@ -429,7 +429,7 @@ export function BookingWizardClient() {
                   onClick={() => clickable && setDraft({ step: stepNum })}
                   aria-current={isCurrent ? 'step' : undefined}
                   className={cn(
-                    'flex min-h-11 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm',
+                    'flex min-h-[45px] items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm',
                     isCurrent
                       ? 'border-pine bg-pine text-white'
                       : isCompleted

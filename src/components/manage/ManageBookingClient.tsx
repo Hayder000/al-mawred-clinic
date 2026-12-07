@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   AlertCircle,
   CalendarClock,
@@ -209,14 +210,14 @@ export function ManageBookingClient() {
             <button
               type="button"
               onClick={() => applySample('MW-1042', '+962790000101')}
-              className="border-hairline bg-subtle text-ink hover:border-pine min-h-11 cursor-pointer rounded-[8px] border px-3 font-medium"
+              className="border-hairline bg-subtle text-ink hover:border-pine min-h-[45px] cursor-pointer rounded-[8px] border px-3 font-medium"
             >
               {t('quickDemoConfirmed')}
             </button>
             <button
               type="button"
               onClick={() => applySample('MW-1043', '+962780000202')}
-              className="border-hairline bg-subtle text-ink hover:border-pine min-h-11 cursor-pointer rounded-[8px] border px-3 font-medium"
+              className="border-hairline bg-subtle text-ink hover:border-pine min-h-[45px] cursor-pointer rounded-[8px] border px-3 font-medium"
             >
               {t('quickDemoPending')}
             </button>
@@ -250,135 +251,146 @@ export function ManageBookingClient() {
         </div>
       )}
 
-      {foundAppointment && doctor && (
-        <section className="border-hairline bg-surface mt-6 space-y-5 rounded-[14px] border p-6">
-          <div className="border-hairline flex flex-wrap items-center justify-between gap-3 border-b pb-4">
-            <div>
-              <p className="text-ink-muted text-xs">{t('codeLabel')}</p>
-              <p className="text-pine text-xl font-bold tabular-nums" dir="ltr">
-                {foundAppointment.referenceCode}
-              </p>
-            </div>
-            <StatusBadge status={foundAppointment.status} />
-          </div>
-
-          {foundAppointment.proposedSlot && foundAppointment.status === 'pending' && (
-            <div className="border-pine/30 bg-pine-soft rounded-[12px] border p-4">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="space-y-1">
-                  <p className="text-pine flex items-center gap-1.5 text-sm font-semibold">
-                    <Sparkles className="size-4" aria-hidden="true" />
-                    <span>{t('proposedBannerTitle')}</span>
-                  </p>
-                  <p className="text-ink text-sm tabular-nums">
-                    {t('proposedBannerDesc', {
-                      date: formatAmmanDate(foundAppointment.proposedSlot.date, locale, 'full'),
-                      time: formatTimeDisplay(foundAppointment.proposedSlot.startTime, locale),
-                    })}
-                  </p>
-                </div>
-                <Button type="button" size="sm" onClick={handleAcceptProposed}>
-                  {t('acceptProposed')}
-                </Button>
+      <AnimatePresence mode="wait">
+        {foundAppointment && doctor && (
+          <motion.section
+            key={foundAppointment.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="border-hairline bg-surface mt-6 space-y-5 rounded-[14px] border p-6"
+          >
+            <div className="border-hairline flex flex-wrap items-center justify-between gap-3 border-b pb-4">
+              <div>
+                <p className="text-ink-muted text-xs">{t('codeLabel')}</p>
+                <p className="text-pine text-xl font-bold tabular-nums" dir="ltr">
+                  {foundAppointment.referenceCode}
+                </p>
               </div>
+              <StatusBadge status={foundAppointment.status} />
             </div>
-          )}
 
-          {foundAppointment.declineReason && (
-            <div className="border-danger-ink/20 bg-danger-soft text-danger-ink rounded-[10px] border px-4 py-3 text-sm">
-              <span className="font-semibold">{t('declineReasonLabel')}: </span>
-              <span>{foundAppointment.declineReason}</span>
-            </div>
-          )}
-
-          <dl className="grid gap-4 text-sm sm:grid-cols-2">
-            <div>
-              <dt className="text-ink-muted text-xs">{tBook('patientLabel')}</dt>
-              <dd className="text-ink mt-0.5 font-semibold">{foundAppointment.patientName}</dd>
-            </div>
-            <div>
-              <dt className="text-ink-muted text-xs">{tBook('phoneLabel')}</dt>
-              <dd className="text-ink mt-0.5 font-medium tabular-nums" dir="ltr">
-                {formatJordanPhoneDisplay(foundAppointment.patientPhone)}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-ink-muted text-xs">{tBook('doctorLabel')}</dt>
-              <dd className="text-ink mt-0.5 font-semibold">
-                {locale === 'ar' ? doctor.nameAr : doctor.nameEn}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-ink-muted text-xs">{tBook('specialtyLabel')}</dt>
-              <dd className="text-ink mt-0.5">
-                {specialty ? (locale === 'ar' ? specialty.nameAr : specialty.nameEn) : ''}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-ink-muted text-xs">{tBook('dateTimeLabel')}</dt>
-              <dd className="text-pine mt-0.5 font-semibold tabular-nums">
-                {formatAmmanDate(foundAppointment.date, locale, 'full')} •{' '}
-                {formatTimeDisplay(foundAppointment.startTime, locale)}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-ink-muted text-xs">{tBook('feeLabel')}</dt>
-              <dd className="text-ink mt-0.5 font-semibold tabular-nums">
-                {formatJod(doctor.feeJod, locale)}
-              </dd>
-            </div>
-          </dl>
-
-          <div className="bg-subtle text-ink-muted rounded-[10px] p-4 text-xs">
-            <p className="text-ink font-semibold">{t('policyTitle')}</p>
-            <p className="mt-1">{t('policyBody')}</p>
-            {policy && !policy.allowed && (
-              <p className="text-amber-ink mt-2 font-medium">
-                {policy.reason === 'past_cutoff' ? t('policyPastCutoff') : t('policyLockedStatus')}
-              </p>
+            {foundAppointment.proposedSlot && foundAppointment.status === 'pending' && (
+              <div className="border-pine/30 bg-pine-soft rounded-[12px] border p-4">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="space-y-1">
+                    <p className="text-pine flex items-center gap-1.5 text-sm font-semibold">
+                      <Sparkles className="size-4" aria-hidden="true" />
+                      <span>{t('proposedBannerTitle')}</span>
+                    </p>
+                    <p className="text-ink text-sm tabular-nums">
+                      {t('proposedBannerDesc', {
+                        date: formatAmmanDate(foundAppointment.proposedSlot.date, locale, 'full'),
+                        time: formatTimeDisplay(foundAppointment.proposedSlot.startTime, locale),
+                      })}
+                    </p>
+                  </div>
+                  <Button type="button" size="sm" onClick={handleAcceptProposed}>
+                    {t('acceptProposed')}
+                  </Button>
+                </div>
+              </div>
             )}
-          </div>
 
-          <div className="border-hairline flex flex-wrap items-center gap-3 border-t pt-4">
-            <Button
-              type="button"
-              disabled={!policy?.allowed}
-              onClick={() => {
-                setRescheduleDate(foundAppointment.date);
-                setRescheduleSlot(null);
-                setRescheduleOpen(true);
-              }}
-            >
-              <CalendarClock className="size-4" aria-hidden="true" />
-              <span>{t('rescheduleButton')}</span>
-            </Button>
+            {foundAppointment.declineReason && (
+              <div className="border-danger-ink/20 bg-danger-soft text-danger-ink rounded-[10px] border px-4 py-3 text-sm">
+                <span className="font-semibold">{t('declineReasonLabel')}: </span>
+                <span>{foundAppointment.declineReason}</span>
+              </div>
+            )}
 
-            <Button
-              type="button"
-              variant="destructive"
-              disabled={!policy?.allowed}
-              onClick={() => setCancelOpen(true)}
-            >
-              <XCircle className="size-4" aria-hidden="true" />
-              <span>{t('cancelButton')}</span>
-            </Button>
+            <dl className="grid gap-4 text-sm sm:grid-cols-2">
+              <div>
+                <dt className="text-ink-muted text-xs">{tBook('patientLabel')}</dt>
+                <dd className="text-ink mt-0.5 font-semibold">{foundAppointment.patientName}</dd>
+              </div>
+              <div>
+                <dt className="text-ink-muted text-xs">{tBook('phoneLabel')}</dt>
+                <dd className="text-ink mt-0.5 font-medium tabular-nums" dir="ltr">
+                  {formatJordanPhoneDisplay(foundAppointment.patientPhone)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-ink-muted text-xs">{tBook('doctorLabel')}</dt>
+                <dd className="text-ink mt-0.5 font-semibold">
+                  {locale === 'ar' ? doctor.nameAr : doctor.nameEn}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-ink-muted text-xs">{tBook('specialtyLabel')}</dt>
+                <dd className="text-ink mt-0.5">
+                  {specialty ? (locale === 'ar' ? specialty.nameAr : specialty.nameEn) : ''}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-ink-muted text-xs">{tBook('dateTimeLabel')}</dt>
+                <dd className="text-pine mt-0.5 font-semibold tabular-nums">
+                  {formatAmmanDate(foundAppointment.date, locale, 'full')} •{' '}
+                  {formatTimeDisplay(foundAppointment.startTime, locale)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-ink-muted text-xs">{tBook('feeLabel')}</dt>
+                <dd className="text-ink mt-0.5 font-semibold tabular-nums">
+                  {formatJod(doctor.feeJod, locale)}
+                </dd>
+              </div>
+            </dl>
 
-            <Button asChild variant="outline">
-              <a
-                href={buildWhatsAppUrl(
-                  CLINIC_WHATSAPP_NUMBER,
-                  `${foundAppointment.referenceCode} - ${foundAppointment.patientName}`,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
+            <div className="bg-subtle text-ink-muted rounded-[10px] p-4 text-xs">
+              <p className="text-ink font-semibold">{t('policyTitle')}</p>
+              <p className="mt-1">{t('policyBody')}</p>
+              {policy && !policy.allowed && (
+                <p className="text-amber-ink mt-2 font-medium">
+                  {policy.reason === 'past_cutoff'
+                    ? t('policyPastCutoff')
+                    : t('policyLockedStatus')}
+                </p>
+              )}
+            </div>
+
+            <div className="border-hairline flex flex-wrap items-center gap-3 border-t pt-4">
+              <Button
+                type="button"
+                disabled={!policy?.allowed}
+                onClick={() => {
+                  setRescheduleDate(foundAppointment.date);
+                  setRescheduleSlot(null);
+                  setRescheduleOpen(true);
+                }}
               >
-                <MessageCircle className="size-4" aria-hidden="true" />
-                <span>{tHome('whatsappCta')}</span>
-              </a>
-            </Button>
-          </div>
-        </section>
-      )}
+                <CalendarClock className="size-4" aria-hidden="true" />
+                <span>{t('rescheduleButton')}</span>
+              </Button>
+
+              <Button
+                type="button"
+                variant="destructive"
+                disabled={!policy?.allowed}
+                onClick={() => setCancelOpen(true)}
+              >
+                <XCircle className="size-4" aria-hidden="true" />
+                <span>{t('cancelButton')}</span>
+              </Button>
+
+              <Button asChild variant="outline">
+                <a
+                  href={buildWhatsAppUrl(
+                    CLINIC_WHATSAPP_NUMBER,
+                    `${foundAppointment.referenceCode} - ${foundAppointment.patientName}`,
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  <span>{tHome('whatsappCta')}</span>
+                </a>
+              </Button>
+            </div>
+          </motion.section>
+        )}
+      </AnimatePresence>
 
       {/* Reschedule Dialog */}
       <Dialog open={rescheduleOpen} onOpenChange={setRescheduleOpen}>

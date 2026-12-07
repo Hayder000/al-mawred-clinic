@@ -41,16 +41,40 @@ export function DoctorAvatar({
   doctor,
   locale,
   size = 'md',
+  variant = 'photo',
 }: {
   doctor: Doctor;
   locale: 'ar' | 'en';
   size?: 'sm' | 'md' | 'lg';
+  variant?: 'photo' | 'monogram';
 }) {
   const tone = TONE_MAP[doctor.accentTone];
   const initials = locale === 'ar' ? doctor.initialsAr : doctor.initialsEn;
+  const altName = locale === 'ar' ? doctor.nameAr : doctor.nameEn;
 
   const sizeClass =
-    size === 'sm' ? 'size-11 text-sm' : size === 'lg' ? 'size-20 text-2xl' : 'size-14 text-base';
+    size === 'sm' ? 'size-11 text-sm' : size === 'lg' ? 'size-22 text-2xl' : 'size-14 text-base';
+
+  if (variant === 'photo') {
+    return (
+      <div
+        className={cn(
+          'border-hairline bg-subtle relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border',
+          sizeClass,
+        )}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`/images/doctors/${doctor.id}.webp`}
+          alt={altName}
+          width={160}
+          height={160}
+          decoding="async"
+          className="size-full object-cover object-top"
+        />
+      </div>
+    );
+  }
 
   return (
     <div
