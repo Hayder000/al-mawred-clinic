@@ -19,9 +19,11 @@ import { StatusBadge } from '@/components/shared/StatusBadge';
 export function TodayTimeline({
   onOpenWhatsApp,
   onOpenReschedule,
+  onRequestCancel,
 }: {
   onOpenWhatsApp: (apt: Appointment) => void;
   onOpenReschedule: (apt: Appointment) => void;
+  onRequestCancel: (apt: Appointment) => void;
 }) {
   const locale = useLocale() as 'ar' | 'en';
   const t = useTranslations('staff.today');
@@ -166,27 +168,29 @@ export function TodayTimeline({
                     <div className="border-hairline mt-3 flex flex-wrap items-center gap-2 border-t pt-3">
                       {renderPrimaryWorkflowButtons(apt)}
 
-                      {apt.status !== 'cancelled' && apt.status !== 'completed' && (
-                        <>
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="outline"
-                            onClick={() => onOpenReschedule(apt)}
-                          >
-                            <CalendarClock className="size-3.5" aria-hidden="true" />
-                            <span>{t('actionReschedule')}</span>
-                          </Button>
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="outline"
-                            onClick={() => changeStatus(apt.id, 'cancelled')}
-                          >
-                            {t('actionCancel')}
-                          </Button>
-                        </>
-                      )}
+                      {apt.status !== 'cancelled' &&
+                        apt.status !== 'completed' &&
+                        apt.status !== 'no_show' && (
+                          <>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              onClick={() => onOpenReschedule(apt)}
+                            >
+                              <CalendarClock className="size-3.5" aria-hidden="true" />
+                              <span>{t('actionReschedule')}</span>
+                            </Button>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="destructive"
+                              onClick={() => onRequestCancel(apt)}
+                            >
+                              {t('actionCancel')}
+                            </Button>
+                          </>
+                        )}
 
                       <Button
                         type="button"

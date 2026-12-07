@@ -415,13 +415,30 @@ export function ManageBookingClient() {
                 onSelectDate={(d) => setRescheduleDate(d)}
                 onSelectSlot={(s) => setRescheduleSlot(s)}
               />
-              <div className="border-hairline flex justify-end gap-2 border-t pt-4">
-                <Button type="button" variant="outline" onClick={() => setRescheduleOpen(false)}>
-                  {tCommon('cancel')}
+              <div className="border-hairline flex flex-wrap items-center justify-between gap-2 border-t pt-4">
+                <Button
+                  type="button"
+                  variant="destructive"
+                  onClick={() => {
+                    setRescheduleOpen(false);
+                    setCancelOpen(true);
+                  }}
+                >
+                  <XCircle className="size-4" aria-hidden="true" />
+                  <span>{t('cancelButton')}</span>
                 </Button>
-                <Button type="button" disabled={!rescheduleSlot} onClick={handleConfirmReschedule}>
-                  {t('rescheduleConfirm')}
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button type="button" variant="outline" onClick={() => setRescheduleOpen(false)}>
+                    {tCommon('cancel')}
+                  </Button>
+                  <Button
+                    type="button"
+                    disabled={!rescheduleSlot}
+                    onClick={handleConfirmReschedule}
+                  >
+                    {t('rescheduleConfirm')}
+                  </Button>
+                </div>
               </div>
             </div>
           )}

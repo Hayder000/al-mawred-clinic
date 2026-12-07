@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { CalendarClock, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
+import { CalendarClock, ChevronLeft, ChevronRight, Plus, XCircle } from 'lucide-react';
 import { useClinicStore } from '@/data/store';
 import {
   addDaysToDateString,
@@ -19,9 +19,11 @@ import { StatusBadge } from '@/components/shared/StatusBadge';
 export function StaffCalendar({
   onOpenWalkIn,
   onOpenReschedule,
+  onRequestCancel,
 }: {
   onOpenWalkIn: () => void;
   onOpenReschedule: (apt: Appointment) => void;
+  onRequestCancel: (apt: Appointment) => void;
 }) {
   const locale = useLocale() as 'ar' | 'en';
   const t = useTranslations('staff.calendar');
@@ -176,18 +178,32 @@ export function StaffCalendar({
                         <p className="text-ink-muted truncate text-xs">
                           {doc ? (locale === 'ar' ? doc.nameAr : doc.nameEn) : ''}
                         </p>
-                        {apt.status !== 'cancelled' && apt.status !== 'completed' && (
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            className="mt-2.5 w-full min-w-0"
-                            onClick={() => onOpenReschedule(apt)}
-                          >
-                            <CalendarClock className="size-3.5 shrink-0" aria-hidden="true" />
-                            <span>{tToday('actionReschedule')}</span>
-                          </Button>
-                        )}
+                        {apt.status !== 'cancelled' &&
+                          apt.status !== 'completed' &&
+                          apt.status !== 'no_show' && (
+                            <div className="mt-2.5 flex flex-wrap gap-2">
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                className="min-w-0 flex-1"
+                                onClick={() => onOpenReschedule(apt)}
+                              >
+                                <CalendarClock className="size-3.5 shrink-0" aria-hidden="true" />
+                                <span>{tToday('actionReschedule')}</span>
+                              </Button>
+                              <Button
+                                type="button"
+                                variant="destructive"
+                                size="sm"
+                                className="min-w-0"
+                                onClick={() => onRequestCancel(apt)}
+                              >
+                                <XCircle className="size-3.5 shrink-0" aria-hidden="true" />
+                                <span>{tToday('actionCancel')}</span>
+                              </Button>
+                            </div>
+                          )}
                       </li>
                     );
                   })}

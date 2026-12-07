@@ -119,4 +119,41 @@ test.describe('Core bilingual clinic flows', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   });
+
+  test('5: staff can cancel a confirmed appointment from Patients tab and Reschedule dialog', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'Desktop Chrome', 'Staff desk E2E runs on Desktop Chrome');
+
+    await page.goto('/en/staff/');
+    await page.getByLabel('4-digit PIN').fill('2468');
+    await page.getByRole('button', { name: 'Unlock desk' }).click();
+
+    // Verify Calendar week view has both Reschedule and Cancel on a confirmed booking
+    await page.getByRole('tab', { name: 'Calendar' }).click();
+    const mw1042Card = page
+      .locator('li', { hasText: 'Dr. Tareq Al-Hassan' })
+      .filter({
+        hasText: 'Confirmed',
+      })
+      .first();
+    await expect(mw1042Card.getByRole('button', { name: 'Reschedule' })).toBeVisible();
+    await expect(mw1042Card.getByRole('button', { name: 'Cancel' })).toBeVisible();
+
+    // Switch to Patients tab, inspect visit history, click Reschedule -> Cancel appointment inside dialog
+    await page.getByRole('tab', { name: 'Patients' }).click();
+    const historyItem = page.locator('li', { hasText: 'MW-1042' });
+    await expect(historyItem).toBeVisible();
+    await historyItem.getByRole('button', { name: 'Reschedule' }).click();
+
+    const rescheduleDialog = page.getByRole('dialog');
+    await expect(rescheduleDialog).toBeVisible();
+    await rescheduleDialog.getByRole('button', { name: 'Cancel appointment' }).click();
+
+    const confirmDialog = page.getByRole('dialog');
+    await expect(confirmDialog).toBeVisible();
+    await confirmDialog.getByRole('button', { name: 'Yes, cancel' }).click();
+
+    await expect(historyItem.getByText('Cancelled')).toBeVisible();
+  });
 });

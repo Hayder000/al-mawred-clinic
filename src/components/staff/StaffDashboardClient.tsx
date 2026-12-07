@@ -19,6 +19,7 @@ import {
   Sparkles,
   Users,
   Clock,
+  XCircle,
 } from 'lucide-react';
 import { useClinicStore } from '@/data/store';
 import { getAmmanNowParts } from '@/domain/amman-time';
@@ -61,6 +62,7 @@ export function StaffDashboardClient() {
   const resetDemo = useClinicStore((s) => s.resetDemo);
   const submitBooking = useClinicStore((s) => s.submitBooking);
   const reschedule = useClinicStore((s) => s.reschedule);
+  const changeStatus = useClinicStore((s) => s.changeStatus);
 
   const [unlocked, setUnlocked] = useState(false);
   const [activeTab, setActiveTab] = useState<StaffTab>('today');
@@ -71,6 +73,7 @@ export function StaffDashboardClient() {
 
   const [whatsAppTarget, setWhatsAppTarget] = useState<Appointment | null>(null);
   const [rescheduleTarget, setRescheduleTarget] = useState<Appointment | null>(null);
+  const [cancelTarget, setCancelTarget] = useState<Appointment | null>(null);
   const [rescheduleDate, setRescheduleDate] = useState<string | null>(null);
   const [rescheduleSlot, setRescheduleSlot] = useState<AvailableSlot | null>(null);
 
@@ -374,6 +377,7 @@ export function StaffDashboardClient() {
                   setRescheduleDate(apt.date);
                   setRescheduleSlot(null);
                 }}
+                onRequestCancel={(apt) => setCancelTarget(apt)}
               />
             )}
 
@@ -389,10 +393,20 @@ export function StaffDashboardClient() {
                   setRescheduleDate(apt.date);
                   setRescheduleSlot(null);
                 }}
+                onRequestCancel={(apt) => setCancelTarget(apt)}
               />
             )}
 
-            {activeTab === 'patients' && <PatientsPanel />}
+            {activeTab === 'patients' && (
+              <PatientsPanel
+                onOpenReschedule={(apt) => {
+                  setRescheduleTarget(apt);
+                  setRescheduleDate(apt.date);
+                  setRescheduleSlot(null);
+                }}
+                onRequestCancel={(apt) => setCancelTarget(apt)}
+              />
+            )}
 
             {activeTab === 'schedules' && <SchedulesPanel />}
           </motion.div>
@@ -538,32 +552,77 @@ export function StaffDashboardClient() {
                 onSelectDate={(d) => setRescheduleDate(d)}
                 onSelectSlot={(s) => setRescheduleSlot(s)}
               />
-              <div className="border-hairline flex justify-end gap-2 border-t pt-4">
-                <Button type="button" variant="outline" onClick={() => setRescheduleTarget(null)}>
-                  {tCommon('cancel')}
-                </Button>
+              <div className="border-hairline flex flex-wrap items-center justify-between gap-2 border-t pt-4">
                 <Button
                   type="button"
-                  disabled={!rescheduleSlot}
+                  variant="destructive"
                   onClick={() => {
-                    if (rescheduleTarget && rescheduleSlot) {
-                      reschedule({
-                        appointmentId: rescheduleTarget.id,
-                        doctorId: rescheduleSlot.doctorId,
-                        date: rescheduleSlot.date,
-                        startTime: rescheduleSlot.startTime,
-                        endTime: rescheduleSlot.endTime,
-                        byStaff: true,
-                      });
-                      setRescheduleTarget(null);
-                    }
+                    const target = rescheduleTarget;
+                    setRescheduleTarget(null);
+                    setCancelTarget(target);
                   }}
                 >
-                  {tCommon('confirm')}
+                  <XCircle className="size-4" aria-hidden="true" />
+                  <span>{t('today.cancelAppointment')}</span>
                 </Button>
+                <div className="flex items-center gap-2">
+                  <Button type="button" variant="outline" onClick={() => setRescheduleTarget(null)}>
+                    {tCommon('cancel')}
+                  </Button>
+                  <Button
+                    type="button"
+                    disabled={!rescheduleSlot}
+                    onClick={() => {
+                      if (rescheduleTarget && rescheduleSlot) {
+                        reschedule({
+                          appointmentId: rescheduleTarget.id,
+                          doctorId: rescheduleSlot.doctorId,
+                          date: rescheduleSlot.date,
+                          startTime: rescheduleSlot.startTime,
+                          endTime: rescheduleSlot.endTime,
+                          byStaff: true,
+                        });
+                        setRescheduleTarget(null);
+                      }
+                    }}
+                  >
+                    {tCommon('confirm')}
+                  </Button>
+                </div>
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Staff Cancel Appointment Confirmation Dialog */}
+      <Dialog open={Boolean(cancelTarget)} onOpenChange={(o) => !o && setCancelTarget(null)}>
+        <DialogContent className="max-w-md" closeLabel={tCommon('close')}>
+          <DialogHeader>
+            <DialogTitle>{t('today.cancelAppointment')}</DialogTitle>
+            <DialogDescription>
+              {cancelTarget
+                ? `${cancelTarget.patientName} (${cancelTarget.referenceCode}) — ${t('today.cancelConfirmPrompt')}`
+                : t('today.cancelConfirmPrompt')}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="mt-6 flex justify-end gap-2">
+            <Button type="button" variant="outline" onClick={() => setCancelTarget(null)}>
+              {tCommon('back')}
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              onClick={() => {
+                if (cancelTarget) {
+                  changeStatus(cancelTarget.id, 'cancelled');
+                  setCancelTarget(null);
+                }
+              }}
+            >
+              {t('today.confirmCancel')}
+            </Button>
+          </div>
         </DialogContent>
       </Dialog>
 

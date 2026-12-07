@@ -2,10 +2,11 @@
 
 import { useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Check, Search, User } from 'lucide-react';
+import { CalendarClock, Check, Search, User, XCircle } from 'lucide-react';
 import { useClinicStore } from '@/data/store';
 import { formatAmmanDate, formatTimeDisplay } from '@/domain/amman-time';
 import { formatJordanPhoneDisplay } from '@/domain/phone';
+import type { Appointment } from '@/domain/types';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -13,9 +14,16 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 
-export function PatientsPanel() {
+export function PatientsPanel({
+  onOpenReschedule,
+  onRequestCancel,
+}: {
+  onOpenReschedule: (apt: Appointment) => void;
+  onRequestCancel: (apt: Appointment) => void;
+}) {
   const locale = useLocale() as 'ar' | 'en';
   const t = useTranslations('staff.patients');
+  const tToday = useTranslations('staff.today');
   const snapshot = useClinicStore((s) => s.snapshot);
   const savePatientNotes = useClinicStore((s) => s.savePatientNotes);
 
@@ -145,22 +153,50 @@ export function PatientsPanel() {
               <ul className="space-y-2">
                 {patientHistory.map((apt) => {
                   const doc = snapshot.doctors.find((d) => d.id === apt.doctorId);
+                  const canModify =
+                    apt.status !== 'cancelled' &&
+                    apt.status !== 'completed' &&
+                    apt.status !== 'no_show';
                   return (
                     <li
                       key={apt.id}
-                      className="border-hairline bg-canvas flex flex-wrap items-center justify-between gap-2 rounded-[10px] border p-3 text-xs"
+                      className="border-hairline bg-canvas space-y-2.5 rounded-[10px] border p-3 text-xs"
                     >
-                      <div>
-                        <p className="text-ink font-semibold">
-                          {doc ? (locale === 'ar' ? doc.nameAr : doc.nameEn) : ''} •{' '}
-                          <span dir="ltr">{apt.referenceCode}</span>
-                        </p>
-                        <p className="text-ink-muted tabular-nums">
-                          {formatAmmanDate(apt.date, locale, 'medium')} •{' '}
-                          {formatTimeDisplay(apt.startTime, locale)}
-                        </p>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <p className="text-ink font-semibold">
+                            {doc ? (locale === 'ar' ? doc.nameAr : doc.nameEn) : ''} •{' '}
+                            <span dir="ltr">{apt.referenceCode}</span>
+                          </p>
+                          <p className="text-ink-muted tabular-nums">
+                            {formatAmmanDate(apt.date, locale, 'medium')} •{' '}
+                            {formatTimeDisplay(apt.startTime, locale)}
+                          </p>
+                        </div>
+                        <StatusBadge status={apt.status} />
                       </div>
-                      <StatusBadge status={apt.status} />
+                      {canModify && (
+                        <div className="border-hairline flex flex-wrap gap-2 border-t pt-2.5">
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            onClick={() => onOpenReschedule(apt)}
+                          >
+                            <CalendarClock className="size-3.5" aria-hidden="true" />
+                            <span>{tToday('actionReschedule')}</span>
+                          </Button>
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="destructive"
+                            onClick={() => onRequestCancel(apt)}
+                          >
+                            <XCircle className="size-3.5" aria-hidden="true" />
+                            <span>{tToday('actionCancel')}</span>
+                          </Button>
+                        </div>
+                      )}
                     </li>
                   );
                 })}
