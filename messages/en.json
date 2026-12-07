@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "clinicName": "Al-Mawred Specialty Clinics",
+    "clinicTagline": "Multi-specialty outpatient care in Shmeisani, Amman",
+    "siteTitle": "Al-Mawred Specialty Clinics | Medical Appointments in Amman",
+    "siteDescription": "Book outpatient consultations at Al-Mawred Specialty Clinics in Shmeisani, Amman across Internal Medicine, Pediatrics, Dermatology, and ENT.",
+    "staffTitle": "Reception Desk | Al-Mawred Specialty Clinics"
+  },
+  "demo": {
+    "banner": "Demo only — please do not enter real personal or medical information.",
+    "badge": "Demo Mode"
+  },
+  "nav": {
+    "home": "Home",
+    "doctors": "Doctors",
+    "book": "Book an appointment",
+    "manage": "Manage booking",
+    "staff": "Staff desk",
+    "switchLanguage": "العربية",
+    "switchLanguageLabel": "Switch language to Arabic",
+    "skipToContent": "Skip to main content",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
+  },
+  "home": {
+    "heroEyebrow": "Shmeisani, Amman • Four Medical Specialties",
+    "heroTitle": "Calm, punctual outpatient care for you and your family in Amman.",
+    "heroSubtitle": "Choose a specialty or physician, inspect real-time slot availability, and reserve your visit in under a minute without phone hold times.",
+    "heroPrimaryCta": "Book an appointment",
+    "heroSecondaryCta": "Manage existing booking",
+    "hoursQuick": "Sun–Thu 09:00–17:00 • Sat 09:30–13:30 • Fri Closed",
+    "milestonePlaceholder": "Core bilingual architecture and design system initialized. Full booking and dashboard modules follow."
+  },
+  "footer": {
+    "addressLabel": "Location",
+    "address": "Al-Sharif Abdul Hamid Sharaf St., Building 42, Shmeisani, Amman",
+    "hoursLabel": "Clinic Hours",
+    "hoursWeekday": "Sunday – Thursday: 09:00 AM – 05:00 PM",
+    "hoursSaturday": "Saturday: 09:30 AM – 01:30 PM",
+    "hoursFriday": "Friday: Closed",
+    "contactLabel": "Reception & Inquiries",
+    "whatsappLabel": "Message on WhatsApp",
+    "phoneLabel": "Reception phone",
+    "credit": "Made by: Hayderov",
+    "demoDisclaimer": "All clinic details, physicians, and +962 phone numbers shown are fictional for portfolio demonstration only."
+  },
+  "common": {
+    "jod": "JOD",
+    "loading": "Loading…",
+    "back": "Back",
+    "next": "Next",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "close": "Close"
+  }
+}
