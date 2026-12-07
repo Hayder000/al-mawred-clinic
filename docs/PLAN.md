@@ -272,7 +272,7 @@ Project6/
   - _Acceptance:_ All public pages render cleanly in AR/RTL and EN/LTR, meet contrast & 44px tap targets, with zero external map/image requests.
   - _Verify:_ `pnpm lint && pnpm typecheck && pnpm build`
 
-- [ ] **Milestone 4: Patient Booking Wizard & Manage Booking**
+- [x] **Milestone 4: Patient Booking Wizard & Manage Booking**
   - _Scope:_ Build `/[locale]/book` (5-step wizard, "First available", real slot calendar + empty-day "next available" jump, RHF+Zod `+962` form, persistent desktop rail + mobile bottom bar/sheet, confirmation with `.ics` download & WhatsApp) and `/[locale]/manage` (lookup by code + phone, reschedule & cancel with rules).
   - _Acceptance:_ Booking creates a `pending` appointment in `localStorage` and broadcasts live; reschedule/cancel enforce policy and immediately update slots; wizard preserves draft across Back/Forward and reloads.
   - _Verify:_ `pnpm test:unit && pnpm lint && pnpm typecheck && pnpm build`
