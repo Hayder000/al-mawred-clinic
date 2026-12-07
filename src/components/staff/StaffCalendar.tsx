@@ -92,7 +92,7 @@ export function StaffCalendar({
             type="button"
             variant="outline"
             size="icon"
-            aria-label="<"
+            aria-label={locale === 'ar' ? 'الفترة السابقة' : 'Previous period'}
             onClick={() =>
               setAnchorDate(addDaysToDateString(anchorDate, viewMode === 'week' ? -7 : -1))
             }
@@ -111,7 +111,7 @@ export function StaffCalendar({
             type="button"
             variant="outline"
             size="icon"
-            aria-label=">"
+            aria-label={locale === 'ar' ? 'الفترة التالية' : 'Next period'}
             onClick={() =>
               setAnchorDate(addDaysToDateString(anchorDate, viewMode === 'week' ? 7 : 1))
             }

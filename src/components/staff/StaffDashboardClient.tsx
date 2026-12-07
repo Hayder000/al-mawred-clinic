@@ -263,7 +263,7 @@ export function StaffDashboardClient() {
 
         {/* Dashboard Header & Global Actions */}
         <div className="border-hairline mb-6 flex flex-col gap-4 border-b pb-5 lg:flex-row lg:items-center lg:justify-between">
-          <div>
+          <div className="shrink-0">
             <h1 className="text-ink text-2xl font-bold sm:text-3xl">{t('dashboardTitle')}</h1>
             <p className="text-pine mt-1 text-xs font-medium sm:text-sm">{t('liveSyncNote')}</p>
           </div>

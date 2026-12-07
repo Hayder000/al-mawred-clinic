@@ -28,7 +28,7 @@ export function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         <Link
           href="/"
-          className="text-ink hover:text-pine inline-flex min-h-11 items-center gap-2.5 rounded-[10px] px-1 transition-colors"
+          className="text-ink hover:text-pine inline-flex min-h-11 min-w-0 items-center gap-2.5 rounded-[10px] px-1 transition-colors"
         >
           <span
             aria-hidden="true"

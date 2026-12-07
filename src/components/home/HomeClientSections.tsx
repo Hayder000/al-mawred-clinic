@@ -98,9 +98,9 @@ export function HomeClientSections() {
       {/* Hero */}
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-6 lg:col-span-7">
-            <p className="border-hairline bg-surface text-ink-muted inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium sm:text-sm">
-              <MapPin className="text-pine size-3.5" aria-hidden="true" />
+          <div className="min-w-0 space-y-6 lg:col-span-7">
+            <p className="border-hairline bg-surface text-ink-muted inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium sm:text-sm">
+              <MapPin className="text-pine size-3.5 shrink-0" aria-hidden="true" />
               <span>{t('heroEyebrow')}</span>
             </p>
             <h1 className="text-ink text-3xl font-bold tracking-tight text-balance sm:text-5xl sm:leading-[1.15]">
@@ -128,7 +128,7 @@ export function HomeClientSections() {
 
           <aside
             aria-label={t('liveAvailabilityTitle')}
-            className="border-hairline bg-surface rounded-[14px] border p-5 shadow-[0_6px_20px_-6px_rgba(20,35,30,0.08)] sm:p-6 lg:col-span-5"
+            className="border-hairline bg-surface min-w-0 rounded-[14px] border p-5 shadow-[0_6px_20px_-6px_rgba(20,35,30,0.08)] sm:p-6 lg:col-span-5"
           >
             <div className="border-hairline mb-4 border-b pb-4">
               <h2 className="text-ink text-base font-semibold">{t('liveAvailabilityTitle')}</h2>
@@ -139,14 +139,14 @@ export function HomeClientSections() {
                 <li key={specialty.id}>
                   <Link
                     href={`/book?specialty=${specialty.id}`}
-                    className="border-hairline bg-canvas hover:border-pine/40 hover:bg-pine-soft/40 flex min-h-14 items-center justify-between gap-3 rounded-[10px] border px-3.5 py-2.5 transition-colors"
+                    className="border-hairline bg-canvas hover:border-pine/40 hover:bg-pine-soft/40 flex min-h-14 flex-col justify-between gap-2 rounded-[10px] border px-3.5 py-2.5 transition-colors sm:flex-row sm:items-center sm:gap-3"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <span className="bg-pine-soft text-pine flex size-9 shrink-0 items-center justify-center rounded-[8px]">
                         <SpecialtyIcon iconKey={specialty.iconKey} className="size-4" />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-ink truncate text-sm font-semibold">
+                        <p className="text-ink text-sm font-semibold">
                           {locale === 'ar' ? specialty.nameAr : specialty.nameEn}
                         </p>
                         <p className="text-ink-muted text-xs tabular-nums">
@@ -155,7 +155,7 @@ export function HomeClientSections() {
                         </p>
                       </div>
                     </div>
-                    <div className="shrink-0 text-end">
+                    <div className="shrink-0 ps-12 sm:ps-0 sm:text-end">
                       <p className="text-ink-muted text-[11px] font-medium">{t('nextSlotLabel')}</p>
                       {nextSlot ? (
                         <p className="text-pine text-xs font-semibold tabular-nums">
@@ -274,11 +274,11 @@ export function HomeClientSections() {
                 </div>
               </div>
 
-              <div className="border-hairline mt-5 flex items-center gap-2 border-t pt-4">
-                <Button asChild variant="outline" size="sm" className="flex-1">
+              <div className="border-hairline mt-5 flex flex-wrap items-center gap-2 border-t pt-4">
+                <Button asChild variant="outline" size="sm" className="min-w-[120px] flex-1">
                   <Link href={`/doctors/${doctor.slug}`}>{t('viewProfile')}</Link>
                 </Button>
-                <Button asChild size="sm" className="flex-1">
+                <Button asChild size="sm" className="min-w-[120px] flex-1">
                   <Link href={`/book?doctor=${doctor.id}`}>{t('bookWithDoctor')}</Link>
                 </Button>
               </div>
@@ -314,7 +314,7 @@ export function HomeClientSections() {
       {/* Location, Map & Insurance */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="grid items-start gap-8 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-5">
+          <div className="min-w-0 space-y-6 lg:col-span-5">
             <div className="space-y-2">
               <h2 className="text-ink text-2xl font-bold sm:text-3xl">{t('locationTitle')}</h2>
               <p className="text-ink-muted text-sm sm:text-base">{t('locationSubtitle')}</p>
@@ -345,7 +345,7 @@ export function HomeClientSections() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <ShmeisaniMap />
           </div>
         </div>
@@ -354,7 +354,7 @@ export function HomeClientSections() {
       {/* FAQ & WhatsApp */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="grid items-start gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <h2 className="text-ink mb-4 text-2xl font-bold sm:text-3xl">{t('faqTitle')}</h2>
             <div className="border-hairline bg-surface rounded-[14px] border px-5">
               <Accordion type="single" collapsible>
@@ -368,7 +368,7 @@ export function HomeClientSections() {
             </div>
           </div>
 
-          <div className="border-pine/25 bg-pine-soft rounded-[14px] border p-6 sm:p-8 lg:col-span-5">
+          <div className="border-pine/25 bg-pine-soft min-w-0 rounded-[14px] border p-6 sm:p-8 lg:col-span-5">
             <h2 className="text-ink text-xl font-bold">{t('whatsappTitle')}</h2>
             <p className="text-ink-muted mt-2 text-sm leading-relaxed">{t('whatsappSubtitle')}</p>
             <div className="mt-5 flex flex-col gap-3">

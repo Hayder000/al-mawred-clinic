@@ -229,7 +229,7 @@ export function SchedulesPanel() {
                   type="button"
                   variant="ghost"
                   size="icon"
-                  aria-label="Remove"
+                  aria-label={locale === 'ar' ? 'حذف الإجازة' : 'Remove time off'}
                   onClick={() => removeTimeOff(block.id)}
                 >
                   <Trash2 className="text-danger-ink size-4" />

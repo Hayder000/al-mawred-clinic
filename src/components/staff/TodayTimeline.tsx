@@ -89,7 +89,7 @@ export function TodayTimeline({
             type="button"
             variant="outline"
             size="icon"
-            aria-label="<"
+            aria-label={locale === 'ar' ? 'اليوم السابق' : 'Previous day'}
             onClick={() => setSelectedDate(addDaysToDateString(selectedDate, -1))}
           >
             <PrevIcon className="size-4" />
@@ -106,7 +106,7 @@ export function TodayTimeline({
             type="button"
             variant="outline"
             size="icon"
-            aria-label=">"
+            aria-label={locale === 'ar' ? 'اليوم التالي' : 'Next day'}
             onClick={() => setSelectedDate(addDaysToDateString(selectedDate, 1))}
           >
             <NextIcon className="size-4" />

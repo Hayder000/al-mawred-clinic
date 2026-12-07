@@ -21,6 +21,13 @@
 !.env.example
 cloudflare.txt
 
+# Local kit & workflow tooling (keep local, do not publish)
+.agents/
+GEMINI.md
+INSTALL.md
+playwright.config.example.ts
+tests.mobile.example.ts
+
 # OS & Editor
 .DS_Store
 Thumbs.db

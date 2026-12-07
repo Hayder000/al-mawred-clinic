@@ -282,7 +282,7 @@ Project6/
   - _Acceptance:_ Booking on patient tab triggers live badge/toast on staff tab; approving on staff tab updates `/manage` on patient tab; schedule/time-off changes immediately change patient slot availability.
   - _Verify:_ `pnpm lint && pnpm typecheck && pnpm build`
 
-- [ ] **Milestone 6: E2E Tests, Mobile Pass (320–430px), Audits & README**
+- [x] **Milestone 6: E2E Tests, Mobile Pass (320–430px), Audits & README**
   - _Scope:_ Write Playwright E2E tests for all 4 core flows + `mobile.spec.ts` (Mobile Safari & Mobile Chrome at 320, 360, 390, 430 px in `ar` and `en`). Review full-page screenshots, run `web-quality-audit`, `accessibility`, and `seo` checks, fix any high-severity issues, verify `out/` static serve, and write `README.md`.
   - _Acceptance:_ All Vitest unit tests, Playwright E2E + Mobile Safari/Chrome tests, lint, typecheck, and static `out/` build pass cleanly; Lighthouse public targets >= 90/95 verified where measurable.
   - _Verify:_ `pnpm test:unit && pnpm lint && pnpm typecheck && pnpm build && pnpm exec playwright test`
