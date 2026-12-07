@@ -2,7 +2,7 @@
 
 A bilingual (Arabic default, English) outpatient clinic booking portal and synchronized reception dashboard for a fictional multi-specialty clinic in Shmeisani, Amman.
 
-**Live Demo:** _Pending deployment (static export ready in `out/` for Cloudflare Pages)_
+**Live Demo:** https://al-mawred-clinic.pages.dev
 
 > **Demo & Data Storage Notice:** All clinic names, physicians, patients, and `+962` phone numbers are entirely fictional for demonstration purposes. **All data lives strictly in your browser (`localStorage`)** behind a repository interface and syncs live across open tabs via `BroadcastChannel` and `storage` events—there is no backend server, database, or real authentication service.  
 > **Localization Note:** Arabic UI copy is Modern Standard Arabic authored for web UI and **needs native review** before production clinical use.
